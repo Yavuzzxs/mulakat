@@ -1,0 +1,24 @@
+<div class="container">
+  <h1>Yavuz</h1>
+  <%= form_with url: upload_path, method: :post, local: true, html: { multipart: true }, data: { turbo: false } do |form| %>
+    <div class="form-group">
+      <%= form.label :encrypted_file, "Choose File", class: "form-label" %><br>
+      <%= form.file_field :encrypted_file, class: "form-control" %>
+    </div>
+    <div class="form-group">
+      <%= form.submit "Upload", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+  <% if flash[:decrypted_content].present? %>
+    <div class="result-box success">
+      <h2>Decrypted File:</h2>
+      <pre><%= flash[:decrypted_content] %></pre>
+    </div>
+  <% elsif flash[:error_message].present? %>
+    <div class="result-box error">
+      <h2>Error</h2>
+      <p><%= flash[:error_message] %></p>
+    </div>
+  <% end %>
+</div>
